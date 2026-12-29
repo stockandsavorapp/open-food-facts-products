@@ -19,11 +19,10 @@ Get the files from [Releases](../../releases). Each release has:
 | `open_product-<version>.sqlite.gz` | gzipped SQLite database with one table, `open_product` ([schema](schema.sql)) |
 | `SHA256SUMS.txt` | checksums for both files |
 
-The latest release, `2026.04-r7`, has 611,313 products, built from an Open
-Food Facts export made on October 28, 2026. It fixes 3,603 names that were
-unreadable (written in another alphabet, placeholders, label text) and
-leaves out 1,361 records that aren't food or whose names say nothing about
-the product. `2026.04-r6` (612,674 products) is the earlier release.
+The latest release, `2026.04-r8`, has 611,313 products, built from an Open
+Food Facts export made on October 28, 2026. The app now carries only the four
+columns it uses, so this release has those four. A release always holds the
+table of the app version it belongs to.
 
 ## What's included
 
@@ -38,12 +37,8 @@ or when their wording can't be used.
 |---|---|
 | `gtin14` | barcode, checksum-checked and zero-padded to 14 digits |
 | `name` | product name, cleaned up: title case, brand and size moved out |
-| `brand_name` | brand, when the record names one |
-| `package_size` | package size as text, such as `16 oz` |
-| `description` | extra detail moved out of the name (flavor notes, claims); may be empty |
-| `size_amount`, `size_unit`, `size_count` | the size split into a number, a unit and a pack count, when it could be read |
-| `name_origin` | how the name was made: `rules` (automatic cleanup rules), `agent` (a reviewed correction, AI-assisted), `owner` (corrected by hand) |
-| `modified` | when Open Food Facts last changed the record (`YYYY-MM-DD`) |
+| `brand_name` | brand, when the record names one; may be empty |
+| `package_size` | package size as text, such as `16 oz`; may be empty |
 
 Product photos, ingredients, nutrition facts and the other fields in Open
 Food Facts aren't included. For those, use Open Food Facts directly.
@@ -52,7 +47,7 @@ Food Facts aren't included. For those, use Open Food Facts directly.
 
 Names were put in title case (with English, French and Spanish small words
 kept lowercase), the brand and size were moved into their own columns, and
-a reviewed list of corrections was applied. Names written in another
+a reviewed list of corrections (AI-assisted) was applied. Names written in another
 alphabet were translated into English, and placeholder names were named
 from the record's own category; names in French, Spanish or another
 language written in the Latin alphabet stay as written. No facts were added
